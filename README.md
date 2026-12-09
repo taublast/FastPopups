@@ -21,7 +21,12 @@ Initially built on top of CommunityToolkit popups version one, it was found to b
 - **🔄 HotReload Support**: Preview changes in realtime
 ---
 
-## ⬆️ What's New 1.10.2.6
+## ⬆️ What's New 1.11.0.0
+
+* **.NET 11 support**, next to .NET 10.
+* On .NET 11, Android apps need minimum Android 7.0 (API 24), as MAUI 11 requires.
+
+Previously, 1.10.2.6:
 
 * **Fix closing a popup whose page is gone on Android** - when the page that showed a popup was disposed while the popup was still closing (for example an app rebuilding its UI after a language change), closing logged `PlatformView cannot be null here` and the popup stayed in `PopupNavigationStack`, so `CloseTop` and `Clear` later found a dead popup. Now a closed popup always leaves the stack and `CloseAsync` always completes, like on iOS
 
