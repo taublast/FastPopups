@@ -40,7 +40,7 @@
 					<key>UISceneConfigurationName</key>
 					<string>__MAUI_DEFAULT_SCENE_CONFIGURATION__</string>
 					<key>UISceneDelegateClassName</key>
-					<string>MauiUISceneDelegate</string>
+					<string>SceneDelegate</string>
 				</dict>
 			</array>
 		</dict>
