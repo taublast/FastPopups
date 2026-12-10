@@ -57,6 +57,15 @@ public static partial class PopupExtensions
 #endif
 
 	/// <summary>
+	/// Bounds of the window hosting the popup (on Mac Catalyst and iPad the window can be smaller than the screen).
+	/// </summary>
+	static CGRect GetHostBounds(MauiPopup mauiPopup)
+	{
+		var window = mauiPopup.View?.Window ?? mauiPopup.ViewController?.View?.Window;
+		return window?.Bounds ?? UIScreen.MainScreen.Bounds;
+	}
+
+	/// <summary>
 	/// Helper method that returns an adjusted frame based on safe area insets and, on MacCatalyst, extra margins.
 	/// </summary>
 	/// <param name="mauiPopup">The popup instance.</param>
@@ -64,8 +73,8 @@ public static partial class PopupExtensions
 	/// <returns>A CGRect representing the available area.</returns>
 	static CGRect GetAdjustedFrame(MauiPopup mauiPopup, bool ignoreSafeArea)
 	{
-		// Start with the full screen bounds.
-		CGRect frame = UIScreen.MainScreen.Bounds;
+		// Start with the bounds of the window hosting the popup.
+		CGRect frame = GetHostBounds(mauiPopup);
 
 		// If we're honoring safe areas, reduce the frame by the window's safe area insets.
 		if (!ignoreSafeArea)
@@ -278,7 +287,7 @@ public static partial class PopupExtensions
 		}
 
 		// Get the original full screen bounds (for calculating additional offsets).
-		CGRect originalFrame = UIScreen.MainScreen.Bounds;
+		CGRect originalFrame = GetHostBounds(mauiPopup);
 
 		// Get the adjusted frame based on safe areas (and MacCatalyst margins).
 		CGRect adjustedFrame = GetAdjustedFrame(mauiPopup, popup.DisplayMode != PopupDisplayMode.Default);

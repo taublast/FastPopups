@@ -205,6 +205,12 @@ public partial class MauiPopup(IMauiContext mauiContext) : UIViewController
 		var rootViewController = WindowStateManager.Default.GetCurrentUIViewController() ?? throw new InvalidOperationException($"{nameof(PageHandler.ViewController)} cannot be null.");
 #endif
 
+		// A controller that already presents something (e.g. another popup) cannot present again: use the topmost one.
+		while (rootViewController.PresentedViewController is { IsBeingDismissed: false } presented)
+		{
+			rootViewController = presented;
+		}
+
 		ViewController ??= rootViewController;
 	}
 
