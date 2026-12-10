@@ -1,3 +1,5 @@
+![FastPopups banner](https://raw.githubusercontent.com/taublast/FastPopups/dev/images/banner.png)
+
 # FastPopups for .NET MAUI
 
 **Simple and fast popups library for .NET MAUI**
@@ -21,10 +23,16 @@ Initially built on top of CommunityToolkit popups version one, it was found to b
 - **🔄 HotReload Support**: Preview changes in realtime
 ---
 
-## ⬆️ What's New 1.10.2.5
+## ⬆️ What's New 1.11.0.0
 
-* **Fix `Default` popups position on Android 15+** - apps targeting API 35+ draw popups edge to edge, so the content went under the status bar, stopped short of the navigation bar, and anchored popups sat a status bar too high. Popups now use the space the system really leaves free, on every Android version. `Cover` and `FullScreen` are unchanged
-* **Fix popup left on screen on Android** - when the page that showed a popup was replaced or disposed while the popup was open or still closing (for example an app rebuilding its UI after a language change), the popup window and its overlay stayed on top of the app and took every touch. The popup now goes away together with its page, like on iOS, and a pending `CloseAsync` completes
+* **.NET 11 support**, next to .NET 10.
+* On .NET 11, Android apps need minimum Android 7.0 (API 24), as MAUI 11 requires.
+* **Popups opened from another popup** show on top of it on iOS and Mac Catalyst.
+* **Fill popups match the app window** on Mac Catalyst and iPad multitasking.
+
+Previously, 1.10.2.6:
+
+* **Fix closing a popup whose page is gone on Android** - when the page that showed a popup was disposed while the popup was still closing (for example an app rebuilding its UI after a language change), closing logged `PlatformView cannot be null here` and the popup stayed in `PopupNavigationStack`, so `CloseTop` and `Clear` later found a dead popup. Now a closed popup always leaves the stack and `CloseAsync` always completes, like on iOS
 
 ---
 
