@@ -25,6 +25,8 @@ Initially built on top of CommunityToolkit popups version one, it was found to b
 
 * **.NET 11 support**, next to .NET 10.
 * On .NET 11, Android apps need minimum Android 7.0 (API 24), as MAUI 11 requires.
+* **Popups opened from another popup** show on top of it on iOS and Mac Catalyst.
+* **Fill popups match the app window** on Mac Catalyst and iPad multitasking.
 
 Previously, 1.10.2.6:
 
