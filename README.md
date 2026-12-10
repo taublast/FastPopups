@@ -1,3 +1,5 @@
+![FastPopups banner](https://raw.githubusercontent.com/taublast/FastPopups/dev/images/banner.png)
+
 # FastPopups for .NET MAUI
 
 **Simple and fast popups library for .NET MAUI**
